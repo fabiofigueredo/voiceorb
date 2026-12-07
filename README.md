@@ -6,6 +6,9 @@
 ![Node.js 22+](https://img.shields.io/badge/node-%E2%89%A522-339933?logo=node.js&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![three.js](https://img.shields.io/badge/three.js-WebGL-000000?logo=three.js&logoColor=white)
+![Sem IA](https://img.shields.io/badge/IA-n%C3%A3o%20utiliza-2ea44f)
+![Sem conta](https://img.shields.io/badge/conta-n%C3%A3o%20precisa-2ea44f)
+![Zero tokens](https://img.shields.io/badge/tokens-zero-2ea44f)
 
 **Português** · [English](README.en.md)
 
@@ -15,12 +18,18 @@
 
 Aplicação local que recebe um arquivo de voz e gera um vídeo MP4 com uma esfera abstrata sincronizada ao áudio.
 
-O áudio não é transcrito, sintetizado ou enviado para serviços de IA. Ele é analisado localmente somente para extrair energia e faixas de frequência que controlam a animação.
+> [!IMPORTANT]
+> **Nenhuma IA é usada para gerar a esfera.** A animação é matemática pura: o áudio é medido na sua máquina (energia, graves, médios e agudos) e esses números movem a esfera com shaders e ruído procedural.
+>
+> - 🚫🤖 **Sem IA**: nada de modelos generativos, transcrição, síntese de voz ou APIs de IA.
+> - 🚫👤 **Sem conta**: não precisa de cadastro, login nem chave de API.
+> - 🚫🪙 **Zero tokens**: não há consumo de créditos, tokens ou assinatura. É gratuito e ilimitado.
+> - 🔒 **Offline e privado**: seu áudio nunca sai do computador; depois do `npm install`, funciona sem internet.
 
 ## Destaques
 
 - 🎙️ **Áudio vira vídeo**: envie MP3, WAV, M4A, AAC, OGG ou FLAC e receba um MP4 pronto para redes sociais.
-- 🔒 **100% local**: nada é transcrito nem enviado para serviços de IA; o áudio só é medido (energia e faixas de frequência).
+- 🧮 **Sem IA, sem conta, sem tokens**: a esfera nasce de cálculo sobre o áudio, renderizada 100% na sua máquina.
 - 🌊 **Três estilos de esfera**: Fluido, Água e Partículas, com prévia ao vivo no navegador.
 - 🎨 **Paletas e fundos**: paletas prontas ou três cores suas; fundo padrão, cor sólida ou imagem.
 - 📐 **Três formatos**: quadrado (1080×1080), vertical (1080×1920) e horizontal (1920×1080).
