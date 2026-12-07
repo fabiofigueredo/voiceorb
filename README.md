@@ -1,0 +1,112 @@
+# Voice Orb Studio
+
+Aplicação local que recebe um arquivo de voz e gera um vídeo MP4 com uma esfera abstrata sincronizada ao áudio.
+
+O áudio não é transcrito, sintetizado ou enviado para serviços de IA. Ele é analisado localmente somente para extrair energia e faixas de frequência que controlam a animação.
+
+## Requisitos
+
+- Node.js 22 ou superior.
+- npm.
+- Aproximadamente 1 GB livre para dependências e arquivos temporários.
+- Windows 10/11, macOS ou Linux.
+
+O projeto instala automaticamente uma versão compatível do FFmpeg dentro de `node_modules`. Não é necessário instalar ou configurar o FFmpeg no sistema.
+
+## Teste rápido
+
+1. Clone o repositório (`git clone https://github.com/fabiofigueredo/voiceorb.git`) ou extraia o ZIP.
+2. Abra um terminal dentro da pasta `voice-orb-studio`.
+3. Instale as dependências:
+
+   ```bash
+   npm install
+   ```
+
+4. Inicie a aplicação:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Abra `http://localhost:5173`.
+6. Selecione um arquivo MP3, WAV, M4A, AAC, OGG ou FLAC.
+7. Reproduza o áudio para testar a reação da esfera.
+8. Escolha o formato, o estilo da esfera (**Fluido**, **Água** ou **Partículas**), o fundo do vídeo (**Padrão**, uma **Cor** ou uma **Imagem** JPG/PNG/WebP de até 20 MB, ajustada para cobrir o quadro) e as cores (uma paleta pronta ou **Sua**, com três cores personalizadas) e clique em **Gerar vídeo MP4**.
+9. Quando o processamento terminar, clique em **Baixar MP4**.
+
+Para encerrar, pressione `Ctrl+C` no terminal.
+
+## Executar como versão de produção
+
+```bash
+npm install
+npm run build
+npm start
+```
+
+Abra `http://localhost:3001`.
+
+## Validação do projeto
+
+```bash
+npm run check
+```
+
+Esse comando executa os testes do cálculo da esfera e gera a versão otimizada da interface.
+
+## Como funciona
+
+- O navegador usa Web Audio API para a prévia enquanto o áudio toca.
+- Ao gerar o vídeo, o arquivo é enviado apenas para o servidor local.
+- O servidor converte temporariamente o áudio em amostras PCM para medir energia, graves, médios e agudos.
+- Cada frame é desenhado como SVG, convertido para PNG e enviado ao FFmpeg incluído no projeto.
+- O vídeo final usa H.264, áudio AAC e formato MP4.
+- Os arquivos temporários ficam em `runtime/` e não são versionados.
+
+## Formatos de saída
+
+| Opção | Resolução |
+| --- | --- |
+| Quadrado | 1080 × 1080 |
+| Vertical | 1080 × 1920 |
+| Horizontal | 1920 × 1080 |
+
+## Ajustar o visual
+
+Há três estilos de esfera:
+
+- **Fluido** (padrão): massa sólida e fosca com faixas onduladas, iluminada em 3D com [three.js](https://threejs.org) e gerada ao vivo pelo áudio.
+- **Água**: fluido transparente que reflete e refrata as cores da paleta escolhida, com borda reflexiva, brilhos e cáusticas.
+- **Partículas**: esfera de pontos com textura de ruído 3D, brilho de borda e espinhos que reagem ao áudio.
+
+Fluido e Água são a mesma cena WebGL (`src/fluidOrbScene.js`): uma esfera de alta resolução deformada na GPU por um shader de vértice. Por isso o vídeo desses estilos é renderizado **no navegador**. O servidor analisa o áudio, o navegador desenha cada quadro na resolução final com a mesma cena da prévia (`src/exportFluidVideo.js`) e envia os quadros, e o servidor monta o MP4 com o FFmpeg. Mantenha a aba aberta enquanto o vídeo é gerado. O estilo Partículas continua sendo renderizado no servidor (`server/renderVideo.mjs`).
+
+- Cores e aparência da interface: `src/styles.css`.
+- Forma e movimento do Fluido e da Água: função `orbRadius` em `src/fluidOrbScene.js` (parâmetros da Água no bloco `#ifdef WATER`). Material, luzes e o shader de água (`WATER_FRAGMENT`) ficam no mesmo arquivo.
+- Forma, densidade e ruído/"veias" das Partículas: `src/orbParticles.js` (`createOrbParticles`).
+- Paletas de cores disponíveis na interface: `src/orbPalettes.js` (`ORB_PALETTES`, cores da luz para a sombra). A paleta escolhida vale para a prévia e para o vídeo.
+- Desenho da prévia (canvas): `src/Orb.jsx` — `PARTICLE_COUNT` controla a densidade no navegador.
+- Desenho do vídeo (SVG → PNG via sharp): `server/renderVideo.mjs` — `VIDEO_PARTICLE_COUNT` controla a densidade no vídeo exportado; valores maiores deixam a esfera mais densa mas aumentam o tempo de renderização de cada frame.
+- Intensidade das reações ao áudio: `src/orbMath.js` (extração de bandas) e os parâmetros de ruído e dos espinhos em `src/orbParticles.js` (`SPIKE_COUNT`, `SPIKE_WIDTH` e a altura em `spikeLevels`).
+
+## Solução de problemas
+
+### A porta 5173 ou 3001 já está em uso
+
+Encerre o processo que está usando a porta e execute `npm run dev` novamente.
+
+### A mensagem informa que o FFmpeg não foi encontrado
+
+Apague apenas a pasta `node_modules`, execute `npm install` novamente e reinicie a aplicação. O executável correto é instalado de acordo com Windows, macOS ou Linux.
+
+### A prévia funciona, mas o vídeo não é gerado
+
+Confira o terminal onde `npm run dev` está rodando. A mensagem apresentada ali costuma indicar se o arquivo não foi reconhecido ou se a instalação das dependências ficou incompleta.
+
+### Limites do MVP
+
+- O limite por arquivo é 100 MB.
+- Os jobs existem somente enquanto o servidor está em execução.
+- As renderizações são processadas uma por vez para evitar excesso de memória.
+- O áudio enviado e o MP4 permanecem em `runtime/`; os frames intermediários são removidos automaticamente.
