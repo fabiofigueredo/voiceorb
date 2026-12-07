@@ -1,5 +1,12 @@
 # Voice Orb Studio
 
+[![Release](https://img.shields.io/github/v/release/fabiofigueredo/voiceorb?label=release)](https://github.com/fabiofigueredo/voiceorb/releases)
+[![CI](https://github.com/fabiofigueredo/voiceorb/actions/workflows/ci.yml/badge.svg)](https://github.com/fabiofigueredo/voiceorb/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Node.js 22+](https://img.shields.io/badge/node-%E2%89%A522-339933?logo=node.js&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![three.js](https://img.shields.io/badge/three.js-WebGL-000000?logo=three.js&logoColor=white)
+
 [Português](README.md) · **English**
 
 [![Voice Orb Studio in action: the Fluid, Water and Particles styles reacting to music](docs/media/voice-orb-demo.gif)](docs/media/voice-orb-demo.mp4)
@@ -9,6 +16,15 @@
 A local application that takes a voice file and generates an MP4 video with an abstract orb synchronized to the audio.
 
 The audio is never transcribed, synthesized or sent to AI services. It is analyzed locally only to extract the energy and frequency bands that drive the animation.
+
+## Highlights
+
+- 🎙️ **Audio in, video out**: upload MP3, WAV, M4A, AAC, OGG or FLAC and get an MP4 ready for social media.
+- 🔒 **100% local**: nothing is transcribed or sent to AI services; the audio is only measured (energy and frequency bands).
+- 🌊 **Three orb styles**: Fluid, Water and Particles, with a live preview in the browser.
+- 🎨 **Palettes and backgrounds**: ready-made palettes or three colors of your own; default background, solid color or image.
+- 📐 **Three formats**: square (1080×1080), vertical (1080×1920) and landscape (1920×1080).
+- 📦 **No FFmpeg setup**: the right binary is installed with the dependencies.
 
 ## Requirements
 
@@ -22,7 +38,7 @@ The project automatically installs a compatible FFmpeg build inside `node_module
 ## Quick start
 
 1. Clone the repository (`git clone https://github.com/fabiofigueredo/voiceorb.git`) or extract the ZIP.
-2. Open a terminal inside the `voice-orb-studio` folder.
+2. Open a terminal inside the `voiceorb` folder.
 3. Install the dependencies:
 
    ```bash
@@ -118,3 +134,11 @@ Check the terminal where `npm run dev` is running. The message shown there usual
 - Jobs exist only while the server is running.
 - Renders are processed one at a time to avoid excessive memory use.
 - The uploaded audio and the MP4 stay in `runtime/`; intermediate frames are removed automatically.
+
+## Contributing
+
+Contributions are welcome! Read the [contributing guide](CONTRIBUTING.md), open an [issue](https://github.com/fabiofigueredo/voiceorb/issues) to report bugs or suggest ideas, and run `npm run check` before sending a pull request. Release history lives in the [CHANGELOG](CHANGELOG.md).
+
+## License
+
+Released under the [MIT](LICENSE) license. © 2026 Fábio de Souza Figueredo.
