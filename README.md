@@ -1,5 +1,11 @@
 # Voice Orb Studio
 
+**Português** · [English](README.en.md)
+
+[![Voice Orb Studio em ação: os estilos Fluido, Água e Partículas reagindo à música](docs/media/voice-orb-demo.gif)](docs/media/voice-orb-demo.mp4)
+
+▶️ [Assista ao vídeo de apresentação com som (30 s, MP4)](docs/media/voice-orb-demo.mp4)
+
 Aplicação local que recebe um arquivo de voz e gera um vídeo MP4 com uma esfera abstrata sincronizada ao áudio.
 
 O áudio não é transcrito, sintetizado ou enviado para serviços de IA. Ele é analisado localmente somente para extrair energia e faixas de frequência que controlam a animação.
