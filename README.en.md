@@ -6,6 +6,9 @@
 ![Node.js 22+](https://img.shields.io/badge/node-%E2%89%A522-339933?logo=node.js&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![three.js](https://img.shields.io/badge/three.js-WebGL-000000?logo=three.js&logoColor=white)
+![No AI](https://img.shields.io/badge/AI-not%20used-2ea44f)
+![No account](https://img.shields.io/badge/account-not%20required-2ea44f)
+![Zero tokens](https://img.shields.io/badge/tokens-zero-2ea44f)
 
 [Português](README.md) · **English**
 
@@ -15,12 +18,18 @@
 
 A local application that takes a voice file and generates an MP4 video with an abstract orb synchronized to the audio.
 
-The audio is never transcribed, synthesized or sent to AI services. It is analyzed locally only to extract the energy and frequency bands that drive the animation.
+> [!IMPORTANT]
+> **No AI is used to generate the orb.** The animation is pure math: the audio is measured on your machine (energy, bass, mids and highs) and those numbers drive the orb through shaders and procedural noise.
+>
+> - 🚫🤖 **No AI**: no generative models, transcription, speech synthesis or AI APIs.
+> - 🚫👤 **No account**: no sign-up, login or API key needed.
+> - 🚫🪙 **Zero tokens**: no credits, tokens or subscription to spend. It is free and unlimited.
+> - 🔒 **Offline and private**: your audio never leaves your computer; after `npm install`, it works without internet.
 
 ## Highlights
 
 - 🎙️ **Audio in, video out**: upload MP3, WAV, M4A, AAC, OGG or FLAC and get an MP4 ready for social media.
-- 🔒 **100% local**: nothing is transcribed or sent to AI services; the audio is only measured (energy and frequency bands).
+- 🧮 **No AI, no account, no tokens**: the orb comes from math on the audio, rendered 100% on your machine.
 - 🌊 **Three orb styles**: Fluid, Water and Particles, with a live preview in the browser.
 - 🎨 **Palettes and backgrounds**: ready-made palettes or three colors of your own; default background, solid color or image.
 - 📐 **Three formats**: square (1080×1080), vertical (1080×1920) and landscape (1920×1080).
