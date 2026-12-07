@@ -1,6 +1,29 @@
 {
   "name": "voice-orb-studio",
   "version": "1.0.0",
+  "description": "Turn a voice recording into an MP4 video with an audio-reactive 3D orb, rendered locally.",
+  "keywords": [
+    "audio-visualizer",
+    "audio-reactive",
+    "voice",
+    "orb",
+    "threejs",
+    "webgl",
+    "ffmpeg",
+    "video-generator",
+    "react",
+    "vite"
+  ],
+  "homepage": "https://github.com/fabiofigueredo/voiceorb#readme",
+  "bugs": {
+    "url": "https://github.com/fabiofigueredo/voiceorb/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fabiofigueredo/voiceorb.git"
+  },
+  "license": "MIT",
+  "author": "Fábio de Souza Figueredo",
   "private": true,
   "type": "module",
   "scripts": {
